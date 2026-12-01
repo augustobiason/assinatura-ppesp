@@ -29,13 +29,14 @@
   <h3 style="margin-top: 25px; margin-bottom: 5px; font-size: 13px;">Pré-visualização:</h3>
   
   <div class="preview-box" id="assinaturaParaCopiar">
-    <table cellpadding="0" cellspacing="0" border="0" style="font-family: Verdana, Geneva, sans-serif; max-width: 650px; border-collapse: collapse;">
+    <!-- Removido max-width fixo para que o brasão cole no texto sem espaço sobrando -->
+    <table cellpadding="0" cellspacing="0" border="0" style="font-family: Verdana, Geneva, sans-serif; border-collapse: collapse;">
       <tr>
-        <td style="padding: 4px 16px 4px 4px; vertical-align: middle;">
-          <!-- Altura recalibrada para 115px devido aos espaços de 4px -->
+        <!-- Espaço direito reduzido de 16px para 8px -->
+        <td style="padding: 0 8px 0 0; vertical-align: middle; width: 1%;">
           <img src="brasao_ppesp.png" alt="Polícia Penal SP" height="115" style="display: block; height: 115px; width: auto; border: 0;">
         </td>
-        <td style="padding: 4px 10px 4px 0; vertical-align: middle; font-family: Verdana, Geneva, sans-serif;">
+        <td style="padding: 0; vertical-align: middle; font-family: Verdana, Geneva, sans-serif;">
           
           <!-- Nome: 13pt negrito + 4px após parágrafo -->
           <p id="outNome" style="margin: 0 0 4px 0; font-size: 13pt; font-weight: bold; line-height: 1.2;">
@@ -43,22 +44,22 @@
           </p>
           
           <!-- Cargo: 10pt negrito -->
-          <p id="outCargo" style="margin: 0 0 2px 0; font-size: 10pt; font-weight: bold; line-height: 1.3;">
+          <p id="outCargo" style="margin: 0 0 1px 0; font-size: 10pt; font-weight: bold; line-height: 1.25;">
             Cargo | Setor ou Núcleo
           </p>
 
           <!-- Coordenadoria (caso preenchida): 10pt normal -->
-          <p id="outCoord" style="margin: 0 0 2px 0; font-size: 10pt; font-weight: normal; line-height: 1.3;">
+          <p id="outCoord" style="margin: 0 0 1px 0; font-size: 10pt; font-weight: normal; line-height: 1.25;">
             Coordenadoria de Reintegração Social e Cidadania
           </p>
           
           <!-- Polícia Penal: 10pt normal + 4px após parágrafo -->
-          <p style="margin: 0 0 4px 0; font-size: 10pt; font-weight: normal; line-height: 1.3;">
+          <p style="margin: 0 0 4px 0; font-size: 10pt; font-weight: normal; line-height: 1.25;">
             Polícia Penal do Estado de São Paulo
           </p>
           
           <!-- E-mail, telefone e endereço: 10pt normal cinza claro -->
-          <p style="margin: 0; font-size: 10pt; font-weight: normal; color: #767676; line-height: 1.35;">
+          <p style="margin: 0; font-size: 10pt; font-weight: normal; color: #767676; line-height: 1.3;">
             <span id="outContato">servidor@sp.gov.br | 11 3107-1113 - Ramal: 000</span><br>
             <span id="outEnd">Av. Gal. Ataliba Leonel, 556 - Santana - São Paulo/SP</span>
           </p>
@@ -66,9 +67,10 @@
         </td>
       </tr>
       <tr>
-        <td colspan="2" style="padding: 8px 0 0 0;">
+        <!-- Espaço superior reduzido de 8px para 4px para aproximar a barra inferior -->
+        <td colspan="2" style="padding: 4px 0 0 0;">
           <a href="https://policiapenal.sp.gov.br" target="_blank" style="text-decoration: none;">
-            <img src="barra_inf_ppesp.png" alt="www.policiapenal.sp.gov.br" width="650" style="display: block; width: 100%; max-width: 650px; border: 0;">
+            <img src="barra_inf_ppesp.png" alt="www.policiapenal.sp.gov.br" width="560" style="display: block; width: 560px; max-width: 100%; border: 0;">
           </a>
         </td>
       </tr>
