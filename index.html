@@ -33,7 +33,7 @@
       <table cellpadding="0" cellspacing="0" border="0" style="font-family: Verdana, Geneva, sans-serif; border-collapse: collapse;">
         <tr id="linhaSuperior">
           <td style="padding: 0 8px 0 0; vertical-align: middle; width: 1%;">
-            <img id="imgBrasao" src="brasao_ppesp.png" alt="Polícia Penal SP" height="115" onload="ajustarLarguraBarra()" style="display: block; height: 115px; width: auto; border: 0;">
+            <img id="imgBrasao" src="brasao_ppesp.png" alt="Polícia Penal SP" width="95" height="115" onload="ajustarLarguraBarra()" style="display: block; border: 0;">
           </td>
           <td style="padding: 0; vertical-align: middle; font-family: Verdana, Geneva, sans-serif; white-space: nowrap;">
             
@@ -63,7 +63,7 @@
         <tr>
           <td colspan="2" style="padding: 4px 0 0 0;">
             <a href="https://policiapenal.sp.gov.br" target="_blank" style="text-decoration: none;">
-              <img id="imgBarra" src="barra_inf_ppesp.png" alt="www.policiapenal.sp.gov.br" width="520" style="display: block; height: auto; border: 0;">
+              <img id="imgBarra" src="barra_inf_ppesp.png" alt="www.policiapenal.sp.gov.br" width="520" height="32" onload="ajustarLarguraBarra()" style="display: block; border: 0;">
             </a>
           </td>
         </tr>
@@ -75,23 +75,39 @@
 </div>
 
 <script>
-const LARGURA_MINIMA = 390; // Equivale a 75% da largura padrão de 520px
+const LARGURA_MINIMA = 390;
 
 function ajustarLarguraBarra() {
   const linha = document.getElementById('linhaSuperior');
   const barra = document.getElementById('imgBarra');
-  
-  // Zera temporariamente a barra para medir apenas a largura real do brasão + texto
-  barra.style.width = '10px';
-  barra.removeAttribute('width');
-  
+  const brasao = document.getElementById('imgBrasao');
+
+  // Garante que o brasão também tenha width e height explícitos para o Outlook
+  if (brasao.naturalWidth > 0 && brasao.naturalHeight > 0) {
+    const propBrasao = brasao.naturalWidth / brasao.naturalHeight;
+    brasao.setAttribute('height', 115);
+    brasao.setAttribute('width', Math.round(115 * propBrasao));
+  }
+
+  // Esconde a barra temporariamente para medir apenas a largura real do conteúdo acima
+  barra.style.display = 'none';
   const larguraConteudo = linha.offsetWidth;
-  
+  barra.style.display = 'block';
+
   if (larguraConteudo > 50) {
-    // Aplica a largura do conteúdo, mas nunca menor que LARGURA_MINIMA (390px)
-    const larguraFinal = Math.max(larguraConteudo, LARGURA_MINIMA);
+    const larguraFinal = Math.round(Math.max(larguraConteudo, LARGURA_MINIMA));
+    
+    // Calcula a altura proporcional exata para não distorcer nem estourar no Outlook
+    let alturaFinal = 32;
+    if (barra.naturalWidth > 0 && barra.naturalHeight > 0) {
+      const propBarra = barra.naturalHeight / barra.naturalWidth;
+      alturaFinal = Math.round(larguraFinal * propBarra);
+    }
+
     barra.setAttribute('width', larguraFinal);
+    barra.setAttribute('height', alturaFinal);
     barra.style.width = larguraFinal + 'px';
+    barra.style.height = alturaFinal + 'px';
   }
 }
 
