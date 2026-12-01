@@ -35,7 +35,6 @@
           <td style="padding: 0 8px 0 0; vertical-align: middle; width: 1%;">
             <img id="imgBrasao" src="brasao_ppesp.png" alt="Polícia Penal SP" height="115" onload="ajustarLarguraBarra()" style="display: block; height: 115px; width: auto; border: 0;">
           </td>
-          <!-- white-space: nowrap impede que o texto quebre e força a caixa a esticar -->
           <td style="padding: 0; vertical-align: middle; font-family: Verdana, Geneva, sans-serif; white-space: nowrap;">
             
             <p id="outNome" style="margin: 0 0 4px 0; font-size: 13pt; font-weight: bold; line-height: 1.2;">
@@ -76,18 +75,23 @@
 </div>
 
 <script>
+const LARGURA_MINIMA = 390; // Equivale a 75% da largura padrão de 520px
+
 function ajustarLarguraBarra() {
   const linha = document.getElementById('linhaSuperior');
   const barra = document.getElementById('imgBarra');
-  // Temporariamente reduz a barra para medir a largura real apenas do brasão + texto
+  
+  // Zera temporariamente a barra para medir apenas a largura real do brasão + texto
   barra.style.width = '10px';
   barra.removeAttribute('width');
   
-  const larguraTotal = linha.offsetWidth;
+  const larguraConteudo = linha.offsetWidth;
   
-  if (larguraTotal > 50) {
-    barra.setAttribute('width', larguraTotal);
-    barra.style.width = larguraTotal + 'px';
+  if (larguraConteudo > 50) {
+    // Aplica a largura do conteúdo, mas nunca menor que LARGURA_MINIMA (390px)
+    const larguraFinal = Math.max(larguraConteudo, LARGURA_MINIMA);
+    barra.setAttribute('width', larguraFinal);
+    barra.style.width = larguraFinal + 'px';
   }
 }
 
