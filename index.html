@@ -5,11 +5,11 @@
 <title>Gerador de Assinatura - Polícia Penal SP</title>
 <style>
   body { font-family: Verdana, Geneva, sans-serif; background: #f4f4f9; padding: 20px; color: #333; }
-  .container { max-width: 720px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
   .form-group { margin-bottom: 12px; }
   label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 4px; }
   input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: Verdana, sans-serif; font-size: 12px; }
-  .preview-box { margin-top: 25px; padding: 20px; border: 1px dashed #999; background: #ffffff; }
+  .preview-wrapper { margin-top: 25px; overflow-x: auto; border: 1px dashed #999; background: #ffffff; padding: 20px; }
   .btn { background: #1a56db; color: #fff; border: none; padding: 12px 20px; font-size: 14px; font-weight: bold; border-radius: 4px; cursor: pointer; margin-top: 15px; width: 100%; font-family: Verdana, sans-serif; }
   .btn:hover { background: #1e429f; }
 </style>
@@ -28,59 +28,69 @@
 
   <h3 style="margin-top: 25px; margin-bottom: 5px; font-size: 13px;">Pré-visualização:</h3>
   
-  <div class="preview-box" id="assinaturaParaCopiar">
-    <!-- Removido max-width fixo para que o brasão cole no texto sem espaço sobrando -->
-    <table cellpadding="0" cellspacing="0" border="0" style="font-family: Verdana, Geneva, sans-serif; border-collapse: collapse;">
-      <tr>
-        <!-- Espaço direito reduzido de 16px para 8px -->
-        <td style="padding: 0 8px 0 0; vertical-align: middle; width: 1%;">
-          <img src="brasao_ppesp.png" alt="Polícia Penal SP" height="115" style="display: block; height: 115px; width: auto; border: 0;">
-        </td>
-        <td style="padding: 0; vertical-align: middle; font-family: Verdana, Geneva, sans-serif;">
-          
-          <!-- Nome: 13pt negrito + 4px após parágrafo -->
-          <p id="outNome" style="margin: 0 0 4px 0; font-size: 13pt; font-weight: bold; line-height: 1.2;">
-            Nome Completo do Servidor
-          </p>
-          
-          <!-- Cargo: 10pt negrito -->
-          <p id="outCargo" style="margin: 0 0 1px 0; font-size: 10pt; font-weight: bold; line-height: 1.25;">
-            Cargo | Setor ou Núcleo
-          </p>
+  <div class="preview-wrapper">
+    <div id="assinaturaParaCopiar" style="display: inline-block;">
+      <table cellpadding="0" cellspacing="0" border="0" style="font-family: Verdana, Geneva, sans-serif; border-collapse: collapse;">
+        <tr id="linhaSuperior">
+          <td style="padding: 0 8px 0 0; vertical-align: middle; width: 1%;">
+            <img id="imgBrasao" src="brasao_ppesp.png" alt="Polícia Penal SP" height="115" onload="ajustarLarguraBarra()" style="display: block; height: 115px; width: auto; border: 0;">
+          </td>
+          <!-- white-space: nowrap impede que o texto quebre e força a caixa a esticar -->
+          <td style="padding: 0; vertical-align: middle; font-family: Verdana, Geneva, sans-serif; white-space: nowrap;">
+            
+            <p id="outNome" style="margin: 0 0 4px 0; font-size: 13pt; font-weight: bold; line-height: 1.2;">
+              Nome Completo do Servidor
+            </p>
+            
+            <p id="outCargo" style="margin: 0 0 1px 0; font-size: 10pt; font-weight: bold; line-height: 1.25;">
+              Cargo | Setor ou Núcleo
+            </p>
 
-          <!-- Coordenadoria (caso preenchida): 10pt normal -->
-          <p id="outCoord" style="margin: 0 0 1px 0; font-size: 10pt; font-weight: normal; line-height: 1.25;">
-            Coordenadoria de Reintegração Social e Cidadania
-          </p>
-          
-          <!-- Polícia Penal: 10pt normal + 4px após parágrafo -->
-          <p style="margin: 0 0 4px 0; font-size: 10pt; font-weight: normal; line-height: 1.25;">
-            Polícia Penal do Estado de São Paulo
-          </p>
-          
-          <!-- E-mail, telefone e endereço: 10pt normal cinza claro -->
-          <p style="margin: 0; font-size: 10pt; font-weight: normal; color: #767676; line-height: 1.3;">
-            <span id="outContato">servidor@sp.gov.br | 11 3107-1113 - Ramal: 000</span><br>
-            <span id="outEnd">Av. Gal. Ataliba Leonel, 556 - Santana - São Paulo/SP</span>
-          </p>
+            <p id="outCoord" style="margin: 0 0 1px 0; font-size: 10pt; font-weight: normal; line-height: 1.25;">
+              Coordenadoria de Reintegração Social e Cidadania
+            </p>
+            
+            <p style="margin: 0 0 4px 0; font-size: 10pt; font-weight: normal; line-height: 1.25;">
+              Polícia Penal do Estado de São Paulo
+            </p>
+            
+            <p style="margin: 0; font-size: 10pt; font-weight: normal; color: #767676; line-height: 1.3;">
+              <span id="outContato">servidor@sp.gov.br | 11 3107-1113 - Ramal: 000</span><br>
+              <span id="outEnd">Av. Gal. Ataliba Leonel, 556 - Santana - São Paulo/SP</span>
+            </p>
 
-        </td>
-      </tr>
-      <tr>
-        <!-- Espaço superior reduzido de 8px para 4px para aproximar a barra inferior -->
-        <td colspan="2" style="padding: 4px 0 0 0;">
-          <a href="https://policiapenal.sp.gov.br" target="_blank" style="text-decoration: none;">
-            <img src="barra_inf_ppesp.png" alt="www.policiapenal.sp.gov.br" width="560" style="display: block; width: 560px; max-width: 100%; border: 0;">
-          </a>
-        </td>
-      </tr>
-    </table>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" style="padding: 4px 0 0 0;">
+            <a href="https://policiapenal.sp.gov.br" target="_blank" style="text-decoration: none;">
+              <img id="imgBarra" src="barra_inf_ppesp.png" alt="www.policiapenal.sp.gov.br" width="520" style="display: block; height: auto; border: 0;">
+            </a>
+          </td>
+        </tr>
+      </table>
+    </div>
   </div>
 
   <button class="btn" onclick="copiarAssinatura()">Copiar Assinatura Pronta</button>
 </div>
 
 <script>
+function ajustarLarguraBarra() {
+  const linha = document.getElementById('linhaSuperior');
+  const barra = document.getElementById('imgBarra');
+  // Temporariamente reduz a barra para medir a largura real apenas do brasão + texto
+  barra.style.width = '10px';
+  barra.removeAttribute('width');
+  
+  const larguraTotal = linha.offsetWidth;
+  
+  if (larguraTotal > 50) {
+    barra.setAttribute('width', larguraTotal);
+    barra.style.width = larguraTotal + 'px';
+  }
+}
+
 function atualizar() {
   document.getElementById('outNome').innerText = document.getElementById('inNome').value;
   document.getElementById('outCargo').innerText = document.getElementById('inCargo').value;
@@ -96,9 +106,14 @@ function atualizar() {
 
   document.getElementById('outContato').innerText = document.getElementById('inContato').value;
   document.getElementById('outEnd').innerText = document.getElementById('inEnd').value;
+
+  ajustarLarguraBarra();
 }
 
+window.addEventListener('load', ajustarLarguraBarra);
+
 function copiarAssinatura() {
+  ajustarLarguraBarra();
   const area = document.getElementById('assinaturaParaCopiar');
   const range = document.createRange();
   range.selectNode(area);
