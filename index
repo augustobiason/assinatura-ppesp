@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Assinatura - Polícia Penal SP</title>
+<style>
+  body { font-family: Verdana, Geneva, sans-serif; background: #f4f4f9; padding: 20px; color: #333; }
+  .container { max-width: 720px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+  .form-group { margin-bottom: 12px; }
+  label { display: block; font-weight: bold; font-size: 12px; margin-bottom: 4px; }
+  input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: Verdana, sans-serif; font-size: 12px; }
+  .preview-box { margin-top: 25px; padding: 20px; border: 1px dashed #999; background: #ffffff; }
+  .btn { background: #1a56db; color: #fff; border: none; padding: 12px 20px; font-size: 14px; font-weight: bold; border-radius: 4px; cursor: pointer; margin-top: 15px; width: 100%; font-family: Verdana, sans-serif; }
+  .btn:hover { background: #1e429f; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2 style="font-size: 18px; margin-top: 0;">Gerador de Assinatura de E-mail</h2>
+  <p style="font-size: 12px; color: #555;">Preencha seus dados abaixo, clique em <b>Copiar Assinatura Pronta</b> e cole nas configurações do Outlook.</p>
+
+  <div class="form-group"><label>Nome Completo:</label><input type="text" id="inNome" value="Nome Completo do Servidor" oninput="atualizar()"></div>
+  <div class="form-group"><label>Cargo / Função e Setor:</label><input type="text" id="inCargo" value="Cargo | Setor ou Núcleo" oninput="atualizar()"></div>
+  <div class="form-group"><label>Coordenadoria (opcional - deixe em branco se não usar):</label><input type="text" id="inCoord" value="Coordenadoria de Reintegração Social e Cidadania" oninput="atualizar()"></div>
+  <div class="form-group"><label>E-mail e Telefone:</label><input type="text" id="inContato" value="servidor@sp.gov.br | 11 3107-1113 - Ramal: 000" oninput="atualizar()"></div>
+  <div class="form-group"><label>Endereço:</label><input type="text" id="inEnd" value="Av. Gal. Ataliba Leonel, 556 - Santana - São Paulo/SP" oninput="atualizar()"></div>
+
+  <h3 style="margin-top: 25px; margin-bottom: 5px; font-size: 13px;">Pré-visualização:</h3>
+  
+  <div class="preview-box" id="assinaturaParaCopiar">
+    <table cellpadding="0" cellspacing="0" border="0" style="font-family: Verdana, Geneva, sans-serif; max-width: 650px; border-collapse: collapse;">
+      <tr>
+        <td style="padding: 8px 15px 8px 5px; vertical-align: middle; width: 95px;">
+          <img src="brasão_ppesp.png" alt="Polícia Penal SP" width="85" style="display: block; border: 0;">
+        </td>
+        <td style="padding: 8px 10px 8px 5px; vertical-align: middle; font-family: Verdana, Geneva, sans-serif;">
+          
+          <!-- Nome: 13pt negrito + espaço após parágrafo -->
+          <p id="outNome" style="margin: 0 0 8px 0; font-size: 13pt; font-weight: bold; line-height: 1.2;">
+            Nome Completo do Servidor
+          </p>
+          
+          <!-- Cargo: 10pt negrito -->
+          <p id="outCargo" style="margin: 0 0 2px 0; font-size: 10pt; font-weight: bold; line-height: 1.3;">
+            Cargo | Setor ou Núcleo
+          </p>
+
+          <!-- Coordenadoria (caso preenchida): 10pt normal -->
+          <p id="outCoord" style="margin: 0 0 2px 0; font-size: 10pt; font-weight: normal; line-height: 1.3;">
+            Coordenadoria de Reintegração Social e Cidadania
+          </p>
+          
+          <!-- Polícia Penal: 10pt normal + espaço após parágrafo -->
+          <p style="margin: 0 0 8px 0; font-size: 10pt; font-weight: normal; line-height: 1.3;">
+            Polícia Penal do Estado de São Paulo
+          </p>
+          
+          <!-- E-mail, telefone e endereço: 10pt normal cinza claro -->
+          <p style="margin: 0; font-size: 10pt; font-weight: normal; color: #767676; line-height: 1.35;">
+            <span id="outContato">servidor@sp.gov.br | 11 3107-1113 - Ramal: 000</span><br>
+            <span id="outEnd">Av. Gal. Ataliba Leonel, 556 - Santana - São Paulo/SP</span>
+          </p>
+
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="padding: 6px 0 0 0;">
+          <a href="https://policiapenal.sp.gov.br" target="_blank" style="text-decoration: none;">
+            <img src="barra_inf_ppesp.png" alt="www.policiapenal.sp.gov.br" width="650" style="display: block; width: 100%; max-width: 650px; border: 0;">
+          </a>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <button class="btn" onclick="copiarAssinatura()">Copiar Assinatura Pronta</button>
+</div>
+
+<script>
+function atualizar() {
+  document.getElementById('outNome').innerText = document.getElementById('inNome').value;
+  document.getElementById('outCargo').innerText = document.getElementById('inCargo').value;
+  
+  const coordVal = document.getElementById('inCoord').value.trim();
+  const outCoord = document.getElementById('outCoord');
+  if (coordVal === "") {
+    outCoord.style.display = "none";
+  } else {
+    outCoord.style.display = "block";
+    outCoord.innerText = coordVal;
+  }
+
+  document.getElementById('outContato').innerText = document.getElementById('inContato').value;
+  document.getElementById('outEnd').innerText = document.getElementById('inEnd').value;
+}
+
+function copiarAssinatura() {
+  const area = document.getElementById('assinaturaParaCopiar');
+  const range = document.createRange();
+  range.selectNode(area);
+  window.getSelection().removeAllRanges();
+  window.getSelection().addRange(range);
+  document.execCommand('copy');
+  window.getSelection().removeAllRanges();
+  alert('Assinatura copiada! Abra o Outlook, vá em Configurações > Assinaturas e cole (Ctrl + V).');
+}
+</script>
+</body>
+</html>
